@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { paymentApi } from "@/features/payment.api";
 import { toast } from "sonner";
 import { openRazorpayCheckout } from "@/utils/razorpay.util";
+import { createPortal } from "react-dom"
 
 export type TPackage = {
     id: number;
@@ -75,7 +76,7 @@ export default function PackageBooking({
                 </div>
             </article>
 
-            {isOpen && (
+            {isOpen && createPortal(
                 <BookingModal
                     id={id}
                     name={name}
@@ -83,7 +84,8 @@ export default function PackageBooking({
                     duration={duration}
                     includes={includes}
                     onClose={() => setIsOpen(false)}
-                />
+                />,
+                document.body
             )}
         </>
     );
@@ -183,28 +185,28 @@ function BookingModal({
 
     }
 
-     async function handlePaymentSuccess (response: {
+    async function handlePaymentSuccess(response: {
         razorpay_order_id: string;
         razorpay_payment_id: string;
         razorpay_signature: string;
-    }){
+    }) {
         const res = await paymentApi.verifyPayment({
             name,
             email,
             packageName,
-            phone:phoneNumber,
-            price:price * headCount,
-            quantity:headCount,
-            razorpay_order_id:response.razorpay_order_id,
-            razorpay_payment_id:response.razorpay_payment_id,
-            razorpay_signature:response.razorpay_signature,
+            phone: phoneNumber,
+            price: price * headCount,
+            quantity: headCount,
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature,
         })
 
         toast.success(res.message + " Our team will contact you soon !!!")
         onClose()
     }
 
-    async function handlePaymentFailure (err:string){
+    async function handlePaymentFailure(err: string) {
         toast.error(err)
         onClose()
     }
