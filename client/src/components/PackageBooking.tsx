@@ -1,6 +1,5 @@
 
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { paymentApi } from "@/features/payment.api";
 import { toast } from "sonner";
 import { openRazorpayCheckout } from "@/utils/razorpay.util";
@@ -60,12 +59,16 @@ export default function PackageBooking({
                 </ul>
 
                 <div className="mt-auto flex items-center justify-between">
-                    <Link
-                        to="/contact"
+                    <a
+                        href={`https://wa.me/918123356779?text=${encodeURIComponent(
+                            `Hey! I'd like to know more about the ${name} package. Could you please share the details, itinerary and pricing?`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="mt-6 w-fit rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-black"
                     >
-                        Enquire
-                    </Link>
+                        Enquire on WhatsApp
+                    </a>
 
                     <button
                         onClick={() => setIsOpen(true)}
